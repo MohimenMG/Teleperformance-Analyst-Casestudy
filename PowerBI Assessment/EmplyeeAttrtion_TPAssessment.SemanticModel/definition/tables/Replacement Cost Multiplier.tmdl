@@ -1,0 +1,14 @@
+/// What-if parameter: replacement cost as a multiple of annual salary.
+table 'Replacement Cost Multiplier'
+
+	column 'Replacement Cost Multiplier'
+		dataType: double
+		formatString: 0.0x
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Replacement Cost Multiplier' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 5, 20, 1 ), "Value", [Value] / 10 )
+
+	annotation PBI_Id = 7d1c5a0e4b6f4f0f9a3d2b1c0e9f8a7b

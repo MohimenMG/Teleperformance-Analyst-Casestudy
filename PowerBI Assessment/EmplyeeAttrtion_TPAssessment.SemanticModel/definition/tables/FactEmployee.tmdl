@@ -1,0 +1,357 @@
+/// One row per employee (grain). Numeric facts, 0/1 attrition flag and band attributes.
+table FactEmployee
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = User
+
+	column Attrition
+		dataType: string
+		displayFolder: Attrition
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = User
+
+	column AttritionFlag
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: AttritionFlag
+
+		annotation SummarizationSetBy = User
+
+	column Department
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = User
+
+	column JobRole
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = User
+
+	column JobLevel
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = User
+
+	column StockOptionLevel
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = User
+
+	column Education
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = User
+
+	column EducationField
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = User
+
+	column ProfileKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProfileKey
+
+		annotation SummarizationSetBy = User
+
+	column RatingKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RatingKey
+
+		annotation SummarizationSetBy = User
+
+	column Age
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = User
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = User
+
+	column DailyRate
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = User
+
+	column HourlyRate
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = User
+
+	column MonthlyRate
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = User
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = User
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = User
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = User
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = User
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = User
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = User
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = User
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = User
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: #,0
+		displayFolder: Facts
+		summarizeBy: average
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = User
+
+	column 'Experience Level'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Experience Level
+		sortByColumn: 'Experience Level Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Experience Level Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Experience Level Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Age Group Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age Group Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Income Band'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Income Band
+		sortByColumn: 'Income Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Income Band Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Income Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Tenure Band'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Tenure Band
+		sortByColumn: 'Tenure Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Tenure Band Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Tenure Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Distance Band'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Distance Band
+		sortByColumn: 'Distance Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Distance Band Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Distance Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Promotion Gap'
+		dataType: string
+		displayFolder: Bands
+		summarizeBy: none
+		sourceColumn: Promotion Gap
+		sortByColumn: 'Promotion Gap Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Promotion Gap Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Promotion Gap Order
+
+		annotation SummarizationSetBy = User
+
+	partition FactEmployee = m
+		mode: import
+		source =
+				let
+				    Source = Staging_HR,
+
+				    Band = (v as number, bounds as list, labels as list) as record =>
+				        let i = List.Count(List.Select(bounds, each v >= _)) in [Label = labels{i}, Order = i + 1],
+				    AddBand = (t as table, src as text, name as text, bounds as list, labels as list) as table =>
+				        let
+				            withRec = Table.AddColumn(t, name & "__rec", each Band(Record.Field(_, src), bounds, labels)),
+				            expanded = Table.ExpandRecordColumn(withRec, name & "__rec", {"Label", "Order"}, {name, name & " Order"})
+				        in
+				            Table.TransformColumnTypes(expanded, {{name, type text}, {name & " Order", Int64.Type}}),
+
+				    // Task 8 buckets: Junior (<5), Mid (5-9), Senior (10+)
+				    B1 = AddBand(Source, "TotalWorkingYears", "Experience Level", {5, 10}, {"Junior (<5 yrs)", "Mid (5-9 yrs)", "Senior (10+ yrs)"}),
+				    B2 = AddBand(B1, "Age", "Age Group", {30, 40, 50}, {"Under 30", "30-39", "40-49", "50+"}),
+				    B3 = AddBand(B2, "MonthlyIncome", "Income Band", {5000, 10000, 15000}, {"< $5K", "$5K-$10K", "$10K-$15K", "$15K+"}),
+				    B4 = AddBand(B3, "YearsAtCompany", "Tenure Band", {3, 6, 11}, {"0-2 yrs (new hire)", "3-5 yrs", "6-10 yrs", "11+ yrs"}),
+				    B5 = AddBand(B4, "DistanceFromHome", "Distance Band", {6, 16}, {"Near (1-5)", "Moderate (6-15)", "Far (16+)"}),
+				    B6 = AddBand(B5, "YearsSinceLastPromotion", "Promotion Gap", {2, 5}, {"Recent (0-1 yr)", "2-4 yrs", "Stagnant (5+ yrs)"}),
+				    // Junk-dimension surrogate keys
+				    WithProfile = Table.NestedJoin(B6, {"Gender", "MaritalStatus", "BusinessTravel", "OverTime"}, DimEmployeeProfile,
+				                                   {"Gender", "MaritalStatus", "Business Travel", "OverTime"}, "P", JoinKind.LeftOuter),
+				    ProfileKey = Table.ExpandTableColumn(WithProfile, "P", {"ProfileKey"}),
+				    WithRating = Table.NestedJoin(ProfileKey,
+				        {"EnvironmentSatisfaction", "JobSatisfaction", "RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement", "PerformanceRating"}, DimRatings,
+				        {"Environment Satisfaction Code", "Job Satisfaction Code", "Relationship Satisfaction Code", "Work-Life Balance Code", "Job Involvement Code", "Performance Rating Code"},
+				        "R", JoinKind.LeftOuter),
+				    RatingKey = Table.ExpandTableColumn(WithRating, "R", {"RatingKey"}),
+				    Final = Table.RemoveColumns(RatingKey, {"Gender", "MaritalStatus", "BusinessTravel", "OverTime",
+				        "EnvironmentSatisfaction", "JobSatisfaction", "RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement", "PerformanceRating"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

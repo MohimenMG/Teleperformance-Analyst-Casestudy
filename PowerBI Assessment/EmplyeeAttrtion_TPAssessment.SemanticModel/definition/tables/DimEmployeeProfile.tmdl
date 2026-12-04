@@ -1,0 +1,50 @@
+/// Kimball junk dimension: low-cardinality employee flags with no natural home.
+table DimEmployeeProfile
+
+	column ProfileKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProfileKey
+
+		annotation SummarizationSetBy = User
+
+	column Gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = User
+
+	column MaritalStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = User
+
+	column 'Business Travel'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Business Travel
+
+		annotation SummarizationSetBy = User
+
+	column OverTime
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = User
+
+	partition DimEmployeeProfile = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"Gender", "MaritalStatus", "BusinessTravel", "OverTime"})),
+				    Renamed = Table.RenameColumns(Source, {{"BusinessTravel", "Business Travel"}}),
+				    Keyed = Table.AddIndexColumn(Renamed, "ProfileKey", 1, 1, Int64.Type)
+				in
+				    Keyed
+
+	annotation PBI_ResultType = Table

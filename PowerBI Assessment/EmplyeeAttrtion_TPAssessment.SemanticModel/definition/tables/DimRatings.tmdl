@@ -1,74 +1,130 @@
+/// Kimball junk dimension: the six 1-4 survey and performance scores, with labels.
 table DimRatings
-	lineageTag: 4fbe56b2-6ad7-428a-be5e-f16e499c1d8d
 
-	column RatingID
+	column RatingKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RatingKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Environment Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction
+		sortByColumn: 'Environment Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Environment Satisfaction Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: 249f3bb4-3b71-4851-b3a3-b54995640831
+		isHidden
 		summarizeBy: none
-		sourceColumn: RatingID
+		sourceColumn: Environment Satisfaction Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column EnvironmentSatisfaction
+	column 'Job Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Job Satisfaction
+		sortByColumn: 'Job Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Satisfaction Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: daa3414e-08d5-4b70-84cf-7f122065ad7d
+		isHidden
 		summarizeBy: none
-		sourceColumn: EnvironmentSatisfaction
+		sourceColumn: Job Satisfaction Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column JobInvolvement
+	column 'Relationship Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction
+		sortByColumn: 'Relationship Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Relationship Satisfaction Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: 23c990ef-bf4e-417e-b43b-a71b35d9ac96
+		isHidden
 		summarizeBy: none
-		sourceColumn: JobInvolvement
+		sourceColumn: Relationship Satisfaction Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column RelationshipSatisfaction
+	column 'Work-Life Balance'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Work-Life Balance
+		sortByColumn: 'Work-Life Balance Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Work-Life Balance Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: 0c3c4b8c-c63a-4285-978e-543f995f0cf1
+		isHidden
 		summarizeBy: none
-		sourceColumn: RelationshipSatisfaction
+		sourceColumn: Work-Life Balance Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column JobSatisfaction
+	column 'Job Involvement'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Job Involvement
+		sortByColumn: 'Job Involvement Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Involvement Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: b2f6cd5a-1c90-4ec5-b539-40b04440a8b0
+		isHidden
 		summarizeBy: none
-		sourceColumn: JobSatisfaction
+		sourceColumn: Job Involvement Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column WorkLifeBalance
+	column 'Performance Rating'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Performance Rating
+		sortByColumn: 'Performance Rating Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Performance Rating Code'
 		dataType: int64
 		formatString: 0
-		lineageTag: d4ce4d29-7a9d-4053-a4cc-667280346372
+		isHidden
 		summarizeBy: none
-		sourceColumn: WorkLifeBalance
+		sourceColumn: Performance Rating Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition DimRatings = m
 		mode: import
 		source =
 				let
-				    Source = Staging_HR,
-				    #"Removed Other Columns" = Table.SelectColumns(Source,{"EnvironmentSatisfaction", "JobInvolvement", "RelationshipSatisfaction", "WorkLifeBalance", "JobSatisfaction"}),
-				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
-				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
-				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "EnvironmentSatisfaction", "JobInvolvement", "RelationshipSatisfaction", "WorkLifeBalance"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "RatingID"}})
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"EnvironmentSatisfaction", "JobSatisfaction", "RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement", "PerformanceRating"})),
+				    Renamed = Table.RenameColumns(Source, {{"EnvironmentSatisfaction", "Environment Satisfaction Code"}, {"JobSatisfaction", "Job Satisfaction Code"}, {"RelationshipSatisfaction", "Relationship Satisfaction Code"}, {"WorkLifeBalance", "Work-Life Balance Code"}, {"JobInvolvement", "Job Involvement Code"}, {"PerformanceRating", "Performance Rating Code"}}),
+				    L0 = Table.AddColumn(Renamed, "Environment Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Environment Satisfaction Code"] - 1}, type text),
+				    L1 = Table.AddColumn(L0, "Job Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Job Satisfaction Code"] - 1}, type text),
+				    L2 = Table.AddColumn(L1, "Relationship Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Relationship Satisfaction Code"] - 1}, type text),
+				    L3 = Table.AddColumn(L2, "Work-Life Balance", each {"Bad", "Good", "Better", "Best"}{[#"Work-Life Balance Code"] - 1}, type text),
+				    L4 = Table.AddColumn(L3, "Job Involvement", each {"Low", "Medium", "High", "Very High"}{[#"Job Involvement Code"] - 1}, type text),
+				    L5 = Table.AddColumn(L4, "Performance Rating", each {"Low", "Good", "Excellent", "Outstanding"}{[#"Performance Rating Code"] - 1}, type text),
+				    Keyed = Table.AddIndexColumn(L5, "RatingKey", 1, 1, Int64.Type)
 				in
-				    #"Renamed Columns"
-
-	annotation PBI_NavigationStepName = Navigation
+				    Keyed
 
 	annotation PBI_ResultType = Table
-

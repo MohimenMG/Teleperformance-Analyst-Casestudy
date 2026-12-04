@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "9d34b5453938259b4076",
-  "displayName": "Department and Job Roles Analysis (Attrition Rates)",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
-}

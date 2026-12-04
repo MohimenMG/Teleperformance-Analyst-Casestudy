@@ -1,20 +1,31 @@
-relationship AutoDetected_f0d6ace3-6991-4c1b-892a-4117daa76651
-	fromColumn: FactEmployeeAttrition.'DimEducation.EducationID'
-	toColumn: DimEducation.EducationID
+relationship Fact_Department_DimDepartment
+	fromColumn: FactEmployee.Department
+	toColumn: DimDepartment.Department
 
-relationship AutoDetected_55e3644b-e86b-4c09-82d5-eb72d8f4919a
-	fromColumn: FactEmployeeAttrition.'DimDepartment.DepartmentID'
-	toColumn: DimDepartment.DepartmentID
+relationship Fact_JobRole_DimJobRole
+	fromColumn: FactEmployee.JobRole
+	toColumn: DimJobRole.JobRole
 
-relationship AutoDetected_cd6cae99-2b95-4b3d-9b71-a364bd1a5184
-	fromColumn: FactEmployeeAttrition.'DimJobRole.JobRoleID'
-	toColumn: DimJobRole.JobRoleID
+relationship Fact_JobLevel_DimJobLevel
+	fromColumn: FactEmployee.JobLevel
+	toColumn: DimJobLevel.JobLevel
 
-relationship AutoDetected_6ccfb541-91d6-4ae8-9349-3cc73fbdd66d
-	fromColumn: FactEmployeeAttrition.'DimDemographics.DemographicID'
-	toColumn: DimDemographics.DemographicID
+relationship Fact_StockOptionLevel_DimStockOption
+	fromColumn: FactEmployee.StockOptionLevel
+	toColumn: DimStockOption.StockOptionLevel
 
-relationship AutoDetected_55cbab18-ae38-4fc4-bff6-a9e536850e3b
-	fromColumn: FactEmployeeAttrition.'DimRatings.RatingID'
-	toColumn: DimRatings.RatingID
+relationship Fact_Education_DimEducation
+	fromColumn: FactEmployee.Education
+	toColumn: DimEducation.Education
 
+relationship Fact_EducationField_DimEducationField
+	fromColumn: FactEmployee.EducationField
+	toColumn: DimEducationField.EducationField
+
+relationship Fact_ProfileKey_DimEmployeeProfile
+	fromColumn: FactEmployee.ProfileKey
+	toColumn: DimEmployeeProfile.ProfileKey
+
+relationship Fact_RatingKey_DimRatings
+	fromColumn: FactEmployee.RatingKey
+	toColumn: DimRatings.RatingKey

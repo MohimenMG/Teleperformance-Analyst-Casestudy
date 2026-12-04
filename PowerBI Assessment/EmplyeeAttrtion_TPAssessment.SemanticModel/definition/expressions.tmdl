@@ -1,28 +1,27 @@
+expression SourceFile = "C:\Users\Fantastic\Desktop\Teleperformance BI Analyst Assessment\PowerBI Assessment\GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+/// Typed, cleaned copy of the HR sheet. Not loaded - every table below references it.
 expression Staging_HR =
 		let
-		  Source = Excel.Workbook(File.Contents("C:\Users\mgbra\Desktop\teleperformance BI Analyst Assesment\PowerBI Assessment\GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx"), null, true),
-		  #"Navigation 1" = Source{[Item = "WA_Fn-UseC_-HR-Employee-Attriti", Kind = "Sheet"]}[Data],
-		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
-		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Age", Int64.Type}, {"Attrition", type text}, {"BusinessTravel", type text}, {"DailyRate", Int64.Type}, {"Department", type text}, {"DistanceFromHome", Int64.Type}, {"Education", Int64.Type}, {"EducationField", type text}, {"EmployeeCount", Int64.Type}, {"EmployeeNumber", Int64.Type}, {"EnvironmentSatisfaction", Int64.Type}, {"Gender", type text}, {"HourlyRate", Int64.Type}, {"JobInvolvement", Int64.Type}, {"JobLevel", Int64.Type}, {"JobRole", type text}, {"JobSatisfaction", Int64.Type}, {"MaritalStatus", type text}, {"MonthlyIncome", Int64.Type}, {"MonthlyRate", Int64.Type}, {"NumCompaniesWorked", Int64.Type}, {"Over18", type text}, {"OverTime", type text}, {"PercentSalaryHike", Int64.Type}, {"PerformanceRating", Int64.Type}, {"RelationshipSatisfaction", Int64.Type}, {"StandardHours", Int64.Type}, {"StockOptionLevel", Int64.Type}, {"TotalWorkingYears", Int64.Type}, {"TrainingTimesLastYear", Int64.Type}, {"WorkLifeBalance", Int64.Type}, {"YearsAtCompany", Int64.Type}, {"YearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type}, {"YearsWithCurrManager", Int64.Type}}),
-		    #"Replaced Value" = Table.ReplaceValue(#"Changed column type","_"," ",Replacer.ReplaceText,{"BusinessTravel"}),
-		    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Y","Yes",Replacer.ReplaceText,{"Over18"}),
-		    #"Added Conditional Column" = Table.AddColumn(#"Replaced Value1", "Age Group", each if [Age] < 30 then "Under 30" else if [Age] < 40 then "30 - 39" else if [Age] < 50 then "40 - 49" else if [Age] >= 50 then "Over 50" else null),
-		    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Daily Rate Tiers", each if [DailyRate] < 450 then "Low Rate (< $450)" else if [DailyRate] < 800 then "Medium Rate ($450 - $799)" else if [DailyRate] = 1150 then "High Rate ($800 - $1,149)" else "Very High Rate ($1,150+)"),
-		    #"Added Conditional Column2" = Table.AddColumn(#"Added Conditional Column1", "Distance Tiers", each if [DistanceFromHome] <= 5 then "Near (1-5 mi)" else if [DistanceFromHome] <= 15 then "Moderate (6-15 mi)" else "Far (16+ mi)"),
-		    #"Added Conditional Column3" = Table.AddColumn(#"Added Conditional Column2", "Hourly Rate Tiers", each if [HourlyRate] < 50 then "Low Hourly (< $50)" else if [HourlyRate] < 70 then "Medium Hourly ($50-$74)" else "High Hourly ($75+)"),
-		    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "Income Tiers", each if [MonthlyIncome] < 5000 then "Low Income (< $5K)" else if [MonthlyIncome] < 10000 then "Medium Income ($5K-$10K)" else if [MonthlyIncome] < 15000 then "High Income ($10K-$15K)" else "Very High Income ($15K+)"),
-		    #"Added Conditional Column5" = Table.AddColumn(#"Added Conditional Column4", "Monthly Rate Tiers", each if [MonthlyRate] < 8000 then "Low Rate (< $8K)" else if [MonthlyRate] < 16000 then "Medium Rate ($8K-$16K)" else "High Rate ($16K+)"),
-		    #"Added Conditional Column6" = Table.AddColumn(#"Added Conditional Column5", "Salary Hike Tiers", each if [PercentSalaryHike] < 15 then "Standard (11-14%)" else if [PercentSalaryHike] < 20 then "Targeted (15-19%)" else "Premium (20%+)"),
-		    #"Added Conditional Column7" = Table.AddColumn(#"Added Conditional Column6", "Experience Group", each if [TotalWorkingYears] <= 5 then "0-5 Years" else if [TotalWorkingYears] <= 10 then "6-10 Years" else if [TotalWorkingYears] <= 20 then "11-20 Years" else "21+ Years"),
-		    #"Added Conditional Column8" = Table.AddColumn(#"Added Conditional Column7", "Company Tenure Group", each if [YearsAtCompany] <= 2 then "0-2 Years (New Hire)" else if [YearsAtCompany] <= 5 then "3-5 Years (Mid Tenure)" else if [YearsAtCompany] <= 10 then "6-10 Years (Senior)" else "11+ Years (Veteran)"),
-		    #"Added Conditional Column9" = Table.AddColumn(#"Added Conditional Column8", "Role Tenure", each if [YearsInCurrentRole] <= 2 then "New to Role (0-2 yrs)" else if [YearsInCurrentRole] <= 7 then "Established (3-7 yrs)" else "Long Tenure (8+ yrs)"),
-		    #"Added Conditional Column10" = Table.AddColumn(#"Added Conditional Column9", "Promotion Stagnation Group", each if [YearsSinceLastPromotion] <= 1 then "Recent Promotion (0-1 yr)" else if [YearsSinceLastPromotion] <= 4 then "Mid-Cycle (2-4 yrs)" else "Stagnant (5+ yrs)"),
-		    #"Added Conditional Column11" = Table.AddColumn(#"Added Conditional Column10", "YearsWithManager Group", each if [YearsWithCurrManager] <= 2 then "New Manager (0-2 yrs)" else if [YearsWithCurrManager] <= 6 then "Stable (3-6 yrs)" else "Long Term (7+ yrs)")
+		    Source = Excel.Workbook(File.Contents(SourceFile), null, true),
+		    Sheet = Source{[Item = "WA_Fn-UseC_-HR-Employee-Attriti", Kind = "Sheet"]}[Data],
+		    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
+		    Typed = Table.TransformColumnTypes(Promoted, {
+		        {"Age", Int64.Type}, {"Attrition", type text}, {"BusinessTravel", type text}, {"DailyRate", Int64.Type},
+		        {"Department", type text}, {"DistanceFromHome", Int64.Type}, {"Education", Int64.Type}, {"EducationField", type text},
+		        {"EmployeeNumber", Int64.Type}, {"EnvironmentSatisfaction", Int64.Type}, {"Gender", type text}, {"HourlyRate", Int64.Type},
+		        {"JobInvolvement", Int64.Type}, {"JobLevel", Int64.Type}, {"JobRole", type text}, {"JobSatisfaction", Int64.Type},
+		        {"MaritalStatus", type text}, {"MonthlyIncome", Int64.Type}, {"MonthlyRate", Int64.Type}, {"NumCompaniesWorked", Int64.Type},
+		        {"OverTime", type text}, {"PercentSalaryHike", Int64.Type}, {"PerformanceRating", Int64.Type},
+		        {"RelationshipSatisfaction", Int64.Type}, {"StockOptionLevel", Int64.Type}, {"TotalWorkingYears", Int64.Type},
+		        {"TrainingTimesLastYear", Int64.Type}, {"WorkLifeBalance", Int64.Type}, {"YearsAtCompany", Int64.Type},
+		        {"YearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type}, {"YearsWithCurrManager", Int64.Type}
+		    }),
+		    // Constant columns carry no information (EmployeeCount = 1, Over18 = Y, StandardHours = 80)
+		    DroppedConstants = Table.RemoveColumns(Typed, {"EmployeeCount", "Over18", "StandardHours"}, MissingField.Ignore),
+		    CleanTravel = Table.TransformColumns(DroppedConstants, {{"BusinessTravel", each Text.Replace(Text.Replace(_, "Travel_", "Travel "), "Non-Travel", "Non-Travel"), type text}}),
+		    Flag = Table.AddColumn(CleanTravel, "AttritionFlag", each if [Attrition] = "Yes" then 1 else 0, Int64.Type)
 		in
-		    #"Added Conditional Column11"
-	lineageTag: d57680b9-387c-4acc-82d6-239bbde7d703
-
-	annotation PBI_NavigationStepName = Navigation
-
+		    Flag
 	annotation PBI_ResultType = Table
-
