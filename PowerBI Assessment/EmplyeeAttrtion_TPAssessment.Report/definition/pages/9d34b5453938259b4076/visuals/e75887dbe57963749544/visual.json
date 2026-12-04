@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "e75887dbe57963749544",
+  "position": {
+    "x": 16,
+    "y": 800,
+    "z": 3000,
+    "height": 240,
+    "width": 1888,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Our baseline attrition (16.12%) exceeds industry standards and requires targeted reduction strategies. Although Sales Rep attrition sits at an exceptionally high 39.8%, the low absolute number of departures indicates this localized spike is an outlier that requires separate evaluation.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

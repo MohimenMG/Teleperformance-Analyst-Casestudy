@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "354d48d1403bde429874",
+  "position": {
+    "x": 912,
+    "y": 192,
+    "z": 3000,
+    "height": 176,
+    "width": 848,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Tenure (Years At Company)"
+                }
+              },
+              "queryRef": "_Measures.Avg Tenure (Years At Company)",
+              "nativeQueryRef": "Avg Tenure (Years At Company)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Tenure (Stayers)"
+                }
+              },
+              "queryRef": "_Measures.Avg Tenure (Stayers)",
+              "nativeQueryRef": "Avg Tenure (Stayers)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Tenure (Leavers)"
+                }
+              },
+              "queryRef": "_Measures.Avg Tenure (Leavers)",
+              "nativeQueryRef": "Avg Tenure (Leavers)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Avg Tenure (Years At Company)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

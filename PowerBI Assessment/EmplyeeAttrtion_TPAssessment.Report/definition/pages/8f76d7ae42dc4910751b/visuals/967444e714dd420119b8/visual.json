@@ -1,0 +1,277 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "967444e714dd420119b8",
+  "position": {
+    "x": 128,
+    "y": 32,
+    "z": 0,
+    "height": 880,
+    "width": 1104,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Attribute"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Attribute",
+              "nativeQueryRef": "Attribute",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Value"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Value",
+              "nativeQueryRef": "Value",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Pivot Attrition Rate"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Pivot Attrition Rate",
+              "nativeQueryRef": "Pivot Attrition Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Pivot Attrition Count"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Pivot Attrition Count",
+              "nativeQueryRef": "Pivot Attrition Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Pivot Total Headcount"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Pivot Total Headcount",
+              "nativeQueryRef": "Pivot Total Headcount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Pivot Avarage Monthly Income (Left)"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Pivot Avarage Monthly Income (Left)",
+              "nativeQueryRef": "Pivot Avarage Monthly Income (Left)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Pivot Avarage Monthly Income (Stayed)"
+                }
+              },
+              "queryRef": "AttritionFeatureRanking.Pivot Avarage Monthly Income (Stayed)",
+              "nativeQueryRef": "Pivot Avarage Monthly Income (Stayed)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AttritionFeatureRanking"
+                  }
+                },
+                "Property": "Pivot Avarage Monthly Income (Stayed)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "AttritionFeatureRanking.Attribute"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AttritionFeatureRanking"
+                    }
+                  },
+                  "Property": "Attribute"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "AttritionFeatureRanking.Value"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'JobRole'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "objects": {
+      "rowTotal": [
+        {
+          "properties": {
+            "applyToHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnTotal": [
+        {
+          "properties": {
+            "applyToHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165.9985956459853D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AttritionFeatureRanking.Pivot Avarage Monthly Income (Left)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "155.4267204779369D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AttritionFeatureRanking.Pivot Avarage Monthly Income (Stayed)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

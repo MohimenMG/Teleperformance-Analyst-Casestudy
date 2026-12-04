@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "4a115196471a9801d785",
+  "position": {
+    "x": 16,
+    "y": 800,
+    "z": 3000,
+    "height": 240,
+    "width": 1888,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "237 employees left, and the volume story is different from the rate story. R&D lost the most at 133, followed by Sales at 92 and HR at 12. By role, Laboratory Technicians led with 62 leavers, followed by Sales Executives at 57 and Research Scientists at 47.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Rate shows where risk is most concentrated: losing critical staff can compromise a department's ability to operate. Count shows where it's costliest, since replacing an employee costs 50–200% of their annual salary per market research. Sales Reps top the rate ranking but sit in a small department, while R&D and Laboratory Technicians drive the volume behind the 237, and carry the largest replacement bill.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
