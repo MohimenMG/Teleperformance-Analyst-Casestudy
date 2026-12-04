@@ -84,7 +84,7 @@ expression SourceFile = "{SOURCE_XLSX}" meta [IsParameterQuery=true, Type="Text"
 expression Staging_HR =
 		let
 		    Source = Excel.Workbook(File.Contents(SourceFile), null, true),
-		    Sheet = Source{{[Item = "WA_Fn-UseC_-HR-Employee-Attriti", Kind = "Sheet"]}}[Data],
+		    Sheet = Source{{[Item = "HR_Data", Kind = "Sheet"]}}[Data],
 		    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
 		    Typed = Table.TransformColumnTypes(Promoted, {{
 		        {{"Age", Int64.Type}}, {{"Attrition", type text}}, {{"BusinessTravel", type text}}, {{"DailyRate", Int64.Type}},
