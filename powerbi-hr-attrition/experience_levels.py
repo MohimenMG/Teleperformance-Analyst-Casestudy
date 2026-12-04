@@ -8,7 +8,7 @@ import pandas as pd
 
 # Source: Excel workbook
 XLSX_PATH = "HR_Attrition_Data.xlsx"
-SHEET_NAME = "WA_Fn-UseC_-HR-Employee-Attriti"
+SHEET_NAME = "HR_Data"
 
 df = pd.read_excel(XLSX_PATH, sheet_name=SHEET_NAME)
 

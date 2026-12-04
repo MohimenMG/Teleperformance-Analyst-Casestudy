@@ -25,7 +25,7 @@ def sev(rate, base):
 
 
 # ---------------- HR attrition ----------------
-df = pd.read_excel(HR / "HR_Attrition_Data.xlsx", sheet_name=1)
+df = pd.read_excel(HR / "HR_Attrition_Data.xlsx", sheet_name="HR_Data")
 df["Left"] = df["Attrition"].eq("Yes")
 base = df["Left"].mean()
 

@@ -12,7 +12,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 XLSX = HERE / "HR_Attrition_Data.xlsx"
-SHEET = "WA_Fn-UseC_-HR-Employee-Attriti"
+SHEET = "HR_Data"
 
 df = pd.read_excel(XLSX, sheet_name=SHEET)
 

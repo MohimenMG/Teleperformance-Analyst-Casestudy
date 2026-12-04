@@ -263,6 +263,7 @@ Groups employees into experience levels by total working years: Junior (< 5), Mi
 | `experience_levels.py` | Python deliverable |
 | `Attrition_Executive_Deck.pdf` / `.pptx` | 5-minute executive presentation |
 | `images/` | Report screenshots and charts used in this README |
+| `archive/` | Notes and outputs from the first version |
 
 ```bash
 pip install pandas openpyxl matplotlib

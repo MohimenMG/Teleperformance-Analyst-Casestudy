@@ -55,6 +55,7 @@ Every number in this repo can be reproduced without Power BI. The pages below in
 │   ├── tools/                       scripts that generate the model and report
 │   ├── sql_query.sql, test_sql_query.py, experience_levels.py
 │   ├── Attrition_Executive_Deck.pdf
+│   ├── archive/                     notes from the first version
 │   └── images/
 ├── excel-contact-centre-reporting/  Case study 2
 │   ├── README.md                    formulas, analysis, MTD audit
@@ -67,3 +68,11 @@ Every number in this repo can be reproduced without Power BI. The pages below in
 ## Skills demonstrated
 
 **Data modelling:** star schema, Kimball junk dimensions, Power Query staging. **DAX:** variables, `REMOVEFILTERS` benchmarks, field and what-if parameters, measure-driven conditional formatting. **Analysis:** rate vs volume, interaction effects, Simpson's paradox, cost-of-attrition modelling. **SQL and Python:** joins and aggregation with automated tests, pandas. **Excel:** `XLOOKUP`, `TEXTBEFORE`/`TEXTAFTER`, `SUMIFS`/`COUNTIFS`, pivots, dependent validation, auditing broken reports. **Engineering:** Power BI projects in git (PBIP/TMDL), generated and reproducible artefacts. **Communication:** insight-led dashboards and an executive deck.
+
+---
+
+## Author
+
+**Abdelmohimen Mohamed** · BI Developer / Data Analyst
+
+[LinkedIn](https://www.linkedin.com/in/mohimen-mgbr/) · [GitHub](https://github.com/MohimenMG)
