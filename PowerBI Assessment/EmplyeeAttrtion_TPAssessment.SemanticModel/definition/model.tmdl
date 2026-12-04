@@ -1,26 +1,25 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-US
-	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
-
-annotation PBI_QueryOrder = ["Staging_HR","FactEmployeeAttrition","DimDepartment","DimJobRole","DimEducation","DimDemographics","DimRatings","_Measures","AttritionFeatureRanking"]
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table FactEmployeeAttrition
+ref table FactEmployee
 ref table DimDepartment
 ref table DimJobRole
+ref table DimEducationField
+ref table DimJobLevel
+ref table DimStockOption
 ref table DimEducation
-ref table DimDemographics
+ref table DimEmployeeProfile
 ref table DimRatings
 ref table _Measures
-ref table AttritionFeatureRanking
-
-ref cultureInfo en-US
-
+ref table 'Replacement Cost Multiplier'
+ref table 'Attrition Driver'

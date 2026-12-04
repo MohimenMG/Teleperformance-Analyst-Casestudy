@@ -1,0 +1,19 @@
+/// Field of education (natural key).
+table DimEducationField
+
+	column EducationField
+		dataType: string
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = User
+
+	partition DimEducationField = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"EducationField"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

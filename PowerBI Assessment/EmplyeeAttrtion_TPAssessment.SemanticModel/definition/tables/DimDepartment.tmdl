@@ -1,37 +1,19 @@
+/// Department (natural key).
 table DimDepartment
-	lineageTag: 6bcfca96-c52e-45c4-893b-8b9b68adc65a
-
-	column DepartmentID
-		dataType: int64
-		formatString: 0
-		lineageTag: c63f831f-4561-49ac-b252-5f1aad360e55
-		summarizeBy: none
-		sourceColumn: DepartmentID
-
-		annotation SummarizationSetBy = User
 
 	column Department
 		dataType: string
-		lineageTag: 1983c3d1-4adb-4f7e-bdef-13f358007a5b
 		summarizeBy: none
 		sourceColumn: Department
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition DimDepartment = m
 		mode: import
 		source =
 				let
-				    Source = Staging_HR,
-				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Department"}),
-				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
-				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
-				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "Department"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "DepartmentID"}})
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"Department"}))
 				in
-				    #"Renamed Columns"
-
-	annotation PBI_NavigationStepName = Navigation
+				    Source
 
 	annotation PBI_ResultType = Table
-

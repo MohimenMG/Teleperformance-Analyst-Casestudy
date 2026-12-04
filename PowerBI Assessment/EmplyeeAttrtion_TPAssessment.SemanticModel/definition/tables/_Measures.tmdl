@@ -1,269 +1,150 @@
+/// Home table for all measures.
 table _Measures
-	lineageTag: 36af7750-8b88-46d5-8129-3e697736cfb1
 
-	measure Headcount = ```
-			
-			DISTINCTCOUNT ( FactEmployeeAttrition[EmployeeNumber] )
-			
-			```
-		formatString: 0
-		isHidden
-		lineageTag: 1ab195e3-abdf-4c13-a9e1-845136e44159
+	/// Number of employees in the current filter context.
+	measure 'Headcount' = COUNTROWS ( FactEmployee )
+		formatString: #,0
+		displayFolder: 1 Core
 
-		changedProperty = IsHidden
+	/// Employees who left (Attrition = Yes).
+	measure 'Leavers' = SUM ( FactEmployee[AttritionFlag] )
+		formatString: #,0
+		displayFolder: 1 Core
 
-	measure 'Attrition Count' =
-			
-			VAR Leavers =
-			    CALCULATE (
-			        COUNTROWS ( FactEmployeeAttrition ),
-			        FactEmployeeAttrition[Attrition] = "Yes"
+	measure 'Stayers' = [Headcount] - [Leavers]
+		formatString: #,0
+		displayFolder: 1 Core
+
+	/// Leavers / Headcount.
+	measure 'Attrition Rate' = DIVIDE ( [Leavers], [Headcount] )
+		formatString: 0.0%
+		displayFolder: 1 Core
+
+	/// Company-wide attrition rate. Ignores every filter so it is a fixed benchmark (16.1%).
+	measure 'Company Attrition Rate' = CALCULATE ( [Attrition Rate], REMOVEFILTERS () )
+		formatString: 0.0%
+		displayFolder: 2 Baseline
+
+	/// Percentage-point gap between this group and the company rate.
+	measure 'Rate vs Company (pp)' = [Attrition Rate] - [Company Attrition Rate]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Baseline
+
+	/// 1.00 = company average; 2.00 = twice as likely to leave.
+	measure 'Attrition Risk Index' = DIVIDE ( [Attrition Rate], [Company Attrition Rate] )
+		formatString: 0.00x
+		displayFolder: 2 Baseline
+
+	measure 'Avg Monthly Income' = AVERAGE ( FactEmployee[MonthlyIncome] )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Monthly Income (Leavers)' = CALCULATE ( [Avg Monthly Income], FactEmployee[AttritionFlag] = 1 )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Monthly Income (Stayers)' = CALCULATE ( [Avg Monthly Income], FactEmployee[AttritionFlag] = 0 )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	/// Negative = leavers earn less.
+	measure 'Income Gap (Leavers vs Stayers)' = [Avg Monthly Income (Leavers)] - [Avg Monthly Income (Stayers)]
+		formatString: $#,0;-$#,0;$#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company' = AVERAGE ( FactEmployee[YearsAtCompany] )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company (Leavers)' = CALCULATE ( [Avg Years at Company], FactEmployee[AttritionFlag] = 1 )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company (Stayers)' = CALCULATE ( [Avg Years at Company], FactEmployee[AttritionFlag] = 0 )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	/// Leavers this group would have if it left at the company rate.
+	measure 'Expected Leavers' = [Headcount] * [Company Attrition Rate]
+		formatString: #,0.0
+		displayFolder: 4 Impact
+
+	/// Leavers above the company-rate expectation. Negative = group retains better than average.
+	measure 'Avoidable Leavers' = [Leavers] - [Expected Leavers]
+		formatString: #,0;-#,0;0
+		displayFolder: 4 Impact
+
+	/// Replacement cost as a multiple of annual salary. Default 1.3x (industry range 0.5x-2.0x).
+	measure 'Replacement Cost Multiplier Value' = SELECTEDVALUE ( 'Replacement Cost Multiplier'[Replacement Cost Multiplier], 1.3 )
+		formatString: 0.0x
+		displayFolder: 4 Impact
+
+	/// Annual replacement cost of avoidable leavers = avoidable leavers x avg leaver annual pay x multiplier.
+	measure 'Retention Exposure' =
+			VAR Avoidable = [Avoidable Leavers]
+			VAR AnnualPay = [Avg Monthly Income (Leavers)] * 12
+			RETURN
+			    IF ( Avoidable > 0, Avoidable * AnnualPay * [Replacement Cost Multiplier Value] )
+		formatString: $#,0
+		displayFolder: 4 Impact
+
+	measure 'Overtime Attrition Rate' = CALCULATE ( [Attrition Rate], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	measure 'Non-Overtime Attrition Rate' = CALCULATE ( [Attrition Rate], DimEmployeeProfile[OverTime] = "No" )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	/// How many times more likely overtime employees are to leave.
+	measure 'Overtime Multiplier' = DIVIDE ( [Overtime Attrition Rate], [Non-Overtime Attrition Rate] )
+		formatString: 0.0x
+		displayFolder: 5 Headline KPIs
+
+	measure 'Overtime Avoidable Leavers' = CALCULATE ( [Avoidable Leavers], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'Overtime Retention Exposure' = CALCULATE ( [Retention Exposure], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: $#,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Attrition Rate' = CALCULATE ( [Attrition Rate], DimStockOption[StockOptionLevel] = 0 )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Avoidable Leavers' = CALCULATE ( [Avoidable Leavers], DimStockOption[StockOptionLevel] = 0 )
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Retention Exposure' = CALCULATE ( [Retention Exposure], DimStockOption[StockOptionLevel] = 0 )
+		formatString: $#,0
+		displayFolder: 5 Headline KPIs
+
+	/// Union of the two driver groups (they overlap, so exposures must not be added).
+	measure 'Employees with Overtime or No Stock Options' =
+			CALCULATE (
+			    [Headcount],
+			    FILTER (
+			        SUMMARIZE ( FactEmployee, DimEmployeeProfile[OverTime], DimStockOption[StockOptionLevel] ),
+			        DimEmployeeProfile[OverTime] = "Yes" || DimStockOption[StockOptionLevel] = 0
 			    )
-			RETURN
-			    Leavers
-		formatString: 0
-		lineageTag: 4c944371-d70c-4706-986a-cee71e6c352c
-
-		changedProperty = IsHidden
-
-	measure 'Attrition Rate' =
-			
-			VAR Leavers = [Attrition Count]
-			VAR Total   = [Headcount]
-			VAR Rate    = DIVIDE ( Leavers, Total, 0 )
-			RETURN
-			    Rate
-		formatString: 0.00%;-0.00%;0.00%
-		isHidden
-		lineageTag: c76f89c3-5fdd-41e1-be56-b963f967d7b7
-
-		changedProperty = IsHidden
-
-	measure 'Avg Monthly Income (All)' =
-			
-			AVERAGE ( FactEmployeeAttrition[MonthlyIncome] )
-		isHidden
-		lineageTag: b8a8bd27-d700-479d-b152-f4548ce1b5e3
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Avg Monthly Income (Stayers)' =
-			
-			CALCULATE (
-			    AVERAGE ( FactEmployeeAttrition[MonthlyIncome] ),
-			    FactEmployeeAttrition[Attrition] = "No"
 			)
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	column Placeholder
+		dataType: string
 		isHidden
-		lineageTag: aa6b60d2-ebec-42ba-980c-a225b411f59c
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Avg Monthly Income (Leavers)' =
-			
-			CALCULATE (
-			    AVERAGE ( FactEmployeeAttrition[MonthlyIncome] ),
-			    FactEmployeeAttrition[Attrition] = "Yes"
-			)
-		isHidden
-		lineageTag: 0b809a89-e212-4b96-919e-c1e35516dfd4
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Income Gap (Leavers vs Stayers)' =
-			
-			[Avg Monthly Income (Leavers)] - [Avg Monthly Income (Stayers)]
-		formatString: \$#,0;(\$#,0);\$#,0
-		isHidden
-		lineageTag: 1d112592-2603-44f4-9ceb-b20bc9e0d2c3
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
-
-	measure 'Avg Tenure (Years At Company)' =
-			
-			AVERAGE ( FactEmployeeAttrition[YearsAtCompany] )
-		isHidden
-		lineageTag: e240f030-b04e-4439-ae57-864f750d0843
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Avg Tenure (Leavers)' =
-			
-			CALCULATE (
-			    AVERAGE ( FactEmployeeAttrition[YearsAtCompany] ),
-			    FactEmployeeAttrition[Attrition] = "Yes"
-			)
-		isHidden
-		lineageTag: 7c100ffb-9de3-4ece-99ec-234949beb990
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Avg Tenure (Stayers)' =
-			
-			CALCULATE (
-			    AVERAGE ( FactEmployeeAttrition[YearsAtCompany] ),
-			    FactEmployeeAttrition[Attrition] = "No"
-			)
-		isHidden
-		lineageTag: 5d4347b7-7247-4574-bd02-4b9200970a66
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Attrition Rate (Overtime)' =
-			
-			CALCULATE (
-			    [Attrition Rate],
-			    DimDemographics[OverTime] = "Yes"
-			)
-		isHidden
-		lineageTag: 9533f408-6a5a-4d8a-b734-8ac2b2e7d22b
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Attrition Rate (No Overtime)' =
-			
-			CALCULATE (
-			    [Attrition Rate],
-			    DimDemographics[OverTime] = "No"
-			)
-		isHidden
-		lineageTag: cbedbdd9-16af-45dc-9e69-22cf6cecbe60
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Overtime Multiplier' =
-			
-			DIVIDE ( [Attrition Rate (Overtime)], [Attrition Rate (No Overtime)], 0 )
-		isHidden
-		lineageTag: 7518d900-3090-4c58-810f-f4d836f8fba2
-
-		changedProperty = IsHidden
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Baseline Attrition Rate' =
-			
-			VAR Leavers = CALCULATE ( COUNTROWS ( FactEmployeeAttrition ), FactEmployeeAttrition[Attrition] = "Yes" )
-			VAR Total   = COUNTROWS ( FactEmployeeAttrition )
-			RETURN
-			    DIVIDE ( Leavers, Total, 0 )
-		formatString: 0.00%;-0.00%;0.00%
-		lineageTag: df4a7002-ee8d-4581-a6e8-99e78cd842ca
-
-	measure 'Avoidable Leavers overtime_yes' =
-			
-			VAR GroupSize  = CALCULATE ( COUNTROWS ( FactEmployeeAttrition ), DimDemographics[OverTime] = "Yes" )
-			VAR Actual     = CALCULATE ( [Attrition Count], DimDemographics[OverTime] = "Yes" )
-			VAR Expected   = GroupSize * [Baseline Attrition Rate]
-			RETURN
-			    Actual - Expected
-		formatString: 0
-		lineageTag: df3cebe1-162d-4fb8-bb1d-af184b9eed32
-
-		annotation PBI_FormatHint = {"isDecimal":true}
-
-	measure 'Retention Exposure OverTime_yes' =
-			
-			VAR Avoidable = [Avoidable Leavers overtime_yes]
-			VAR AvgIncome = CALCULATE ( AVERAGE ( FactEmployeeAttrition[MonthlyIncome] ), DimDemographics[OverTime] = "Yes", FactEmployeeAttrition[Attrition] = "Yes" )
-			RETURN
-			    Avoidable * AvgIncome * 12 * 1.3
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 71badc7f-d8a4-4c2b-9c8c-d9523be9615d
-
-	measure 'Avoidable Leavers StockOption_0' =
-			
-			VAR GroupSize  = CALCULATE ( COUNTROWS ( FactEmployeeAttrition ), DimJobRole[StockOptionLevel] = 0 )
-			VAR Actual     = CALCULATE ( [Attrition Count], DimJobRole[StockOptionLevel] = 0 )
-			VAR Expected   = GroupSize * [Baseline Attrition Rate]
-			RETURN
-			    Actual - Expected
-		formatString: 0
-		lineageTag: bc3809ca-8f07-4c28-be25-9871f5b608b3
-
-		annotation PBI_FormatHint = {"isDecimal":true}
-
-	measure 'Retention Exposure StockOption_0' = ```
-			
-			VAR Avoidable = [Avoidable Leavers StockOption_0]
-			VAR AvgIncome = CALCULATE ( AVERAGE ( FactEmployeeAttrition[MonthlyIncome] ), DimJobRole[StockOptionLevel] = 0, FactEmployeeAttrition[Attrition] = "Yes" )
-			RETURN
-			    Avoidable * AvgIncome * 12 * 1.3
-			
-			```
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: cd665197-a2d3-465d-be3d-0a4171eb507f
-
-	measure 'Avoidable Leavers JobLevel_1' =
-			
-			VAR GroupSize  = CALCULATE ( COUNTROWS ( FactEmployeeAttrition ), DimJobRole[JobLevel] = 1 )
-			VAR Actual     = CALCULATE ( [Attrition Count], DimJobRole[JobLevel] = 1 )
-			VAR Expected   = GroupSize * [Baseline Attrition Rate]
-			RETURN
-			    Actual - Expected
-		lineageTag: 416e605d-c2b6-425c-8362-47a19ffbf042
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Retention Exposure JobLevel_1' =
-			
-			VAR Avoidable = [Avoidable Leavers JobLevel_1]
-			VAR AvgIncome = CALCULATE ( AVERAGE ( FactEmployeeAttrition[MonthlyIncome] ), DimJobRole[JobLevel] = 1, FactEmployeeAttrition[Attrition] = "Yes" )
-			RETURN
-			    Avoidable * AvgIncome * 12 * 1.3
-		lineageTag: ef879921-57a6-42fa-b661-b598113fac67
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Unique Avoidable Employees (OT or SO0)' = ```
-			
-			VAR OT = 
-			    CALCULATETABLE ( 
-			        VALUES ( FactEmployeeAttrition[EmployeeNumber] ),
-			        DimDemographics[OverTime] = "Yes"
-			    )
-			VAR SO = 
-			    CALCULATETABLE ( 
-			        VALUES ( FactEmployeeAttrition[EmployeeNumber] ),
-			        DimJobRole[StockOptionLevel] = 0
-			    )
-			VAR UnionSet = 
-			    DISTINCT ( UNION ( OT, SO ) )
-			RETURN
-			    COUNTROWS ( UnionSet )
-			```
-		formatString: 0
-		lineageTag: 37c3e921-91be-4834-859a-977fe75583ad
+		summarizeBy: none
+		sourceColumn: Placeholder
 
 	partition _Measures = m
 		mode: import
 		source =
 				let
-				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
-				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				    Source = #table(type table [Placeholder = text], {})
 				in
-				  #"Removed Columns"
-
-	changedProperty = IsHidden
-
-	annotation PBI_NavigationStepName = Navigation
+				    Source
 
 	annotation PBI_ResultType = Table
-
