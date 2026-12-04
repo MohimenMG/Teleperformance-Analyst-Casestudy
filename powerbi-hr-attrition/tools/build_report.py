@@ -1,7 +1,7 @@
 """
 Rebuilds the report pages (PBIR) of the HR attrition PBIP on top of the clean model.
 
-Run:  python "PowerBI Assessment/tools/build_report.py"
+Run:  python "powerbi-hr-attrition/tools/build_report.py"
 Pages: Executive Overview, Driver Explorer, Overtime & Stock Options, Outliers & Trends, Recommendations.
 Every page shares the same header, synced slicer bar and grid (1920 x 1080, 24 px margins).
 """
@@ -11,7 +11,7 @@ import json
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "EmplyeeAttrtion_TPAssessment.Report"
+REPORT = ROOT / "HR_Attrition_Analysis.Report"
 DEF = REPORT / "definition"
 VC_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json"
 PAGE_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"

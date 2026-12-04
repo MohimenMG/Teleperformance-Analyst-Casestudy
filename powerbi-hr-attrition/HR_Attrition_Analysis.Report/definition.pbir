@@ -2,7 +2,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../EmplyeeAttrtion_TPAssessment.SemanticModel"
+      "path": "../HR_Attrition_Analysis.SemanticModel"
     }
   }
 }

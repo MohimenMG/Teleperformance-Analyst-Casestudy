@@ -3,7 +3,7 @@ HR Analytics: SQL query test.
 Builds FactEmployee, DimDepartment and DimJobRole exactly as the Power BI model does
 (tools/build_model.py), loads them into in-memory SQLite, runs sql_query.sql and checks the result.
 
-Run from the "PowerBI Assessment" folder:  python test_sql_query.py
+Run from the powerbi-hr-attrition folder:  python test_sql_query.py
 """
 import sqlite3
 from pathlib import Path
@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-XLSX = HERE / "GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx"
+XLSX = HERE / "HR_Attrition_Data.xlsx"
 SHEET = "WA_Fn-UseC_-HR-Employee-Attriti"
 
 df = pd.read_excel(XLSX, sheet_name=SHEET)

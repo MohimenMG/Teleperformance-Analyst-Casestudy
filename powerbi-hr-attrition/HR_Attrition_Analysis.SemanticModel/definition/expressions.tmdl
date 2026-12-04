@@ -1,4 +1,4 @@
-expression SourceFile = "C:\Users\Fantastic\Desktop\Teleperformance BI Analyst Assessment\PowerBI Assessment\GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SourceFile = "C:\Users\Fantastic\Desktop\Teleperformance BI Analyst Assessment\powerbi-hr-attrition\HR_Attrition_Data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	annotation PBI_ResultType = Text
 
 /// Typed, cleaned copy of the HR sheet. Not loaded - every table below references it.

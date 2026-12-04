@@ -1,8 +1,8 @@
 """
 Rebuilds the semantic model (TMDL) of the HR attrition PBIP as a clean star schema.
 
-Run from anywhere:  python "PowerBI Assessment/tools/build_model.py"
-Then open EmplyeeAttrtion_TPAssessment.pbip in Power BI Desktop and refresh.
+Run from anywhere:  python "powerbi-hr-attrition/tools/build_model.py"
+Then open HR_Attrition_Analysis.pbip in Power BI Desktop and refresh.
 
 Design:
   FactEmployee        one row per employee (grain), numeric facts, 0/1 AttritionFlag, band columns
@@ -21,9 +21,9 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-SM = ROOT / "EmplyeeAttrtion_TPAssessment.SemanticModel"
+SM = ROOT / "HR_Attrition_Analysis.SemanticModel"
 DEF = SM / "definition"
-SOURCE_XLSX = ROOT / "GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx"
+SOURCE_XLSX = ROOT / "HR_Attrition_Data.xlsx"
 
 T = "\t"
 

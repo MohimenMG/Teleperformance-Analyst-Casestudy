@@ -1,6 +1,6 @@
 """Pandas solution for Power BI case study tasks 7 (SQL equivalent) and 8 (experience buckets), plus headline checks."""
 import pandas as pd
-df = pd.read_excel("PowerBI Assessment/GBS BI HUB - BI Developer - HR Attrition Case Study.xlsx", sheet_name="WA_Fn-UseC_-HR-Employee-Attriti")
+df = pd.read_excel("powerbi-hr-attrition/HR_Attrition_Data.xlsx", sheet_name="WA_Fn-UseC_-HR-Employee-Attriti")
 print("rows", len(df), "| leavers", (df.Attrition=="Yes").sum(), f"| rate {(df.Attrition=='Yes').mean():.1%}")
 # Task 7: SQL equivalent
 t7 = (df.assign(L=df.Attrition.eq("Yes")).groupby(["Department","JobRole"])
