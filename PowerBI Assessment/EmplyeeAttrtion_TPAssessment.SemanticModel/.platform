@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EmplyeeAttrtion_TPAssessment"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "acac3981-6315-430d-9c32-fbcfca4b2d09"
+  }
+}

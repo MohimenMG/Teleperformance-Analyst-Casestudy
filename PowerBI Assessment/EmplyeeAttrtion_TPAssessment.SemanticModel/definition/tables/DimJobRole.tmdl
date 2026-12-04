@@ -1,0 +1,64 @@
+table DimJobRole
+	lineageTag: d2ca80d0-3393-4e51-9ff8-a8772348b3e3
+
+	column JobRoleID
+		dataType: int64
+		formatString: 0
+		lineageTag: 02fd9e24-060e-4990-8f98-7daa07018f07
+		summarizeBy: none
+		sourceColumn: JobRoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 3be50815-0401-473d-8e15-143b952aba8e
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 396dd75e-4fa2-436b-b8a6-64f4bcd92021
+		summarizeBy: none
+		sourceColumn: StandardHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 76d1493f-e378-4c92-9976-1adb98cc6617
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: 3f0d274d-b67b-4490-b6f3-09f66d89ec30
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimJobRole = m
+		mode: import
+		source =
+				let
+				    Source = Staging_HR,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"JobRole", "JobLevel", "StandardHours", "StockOptionLevel"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "JobRole"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "JobRoleID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

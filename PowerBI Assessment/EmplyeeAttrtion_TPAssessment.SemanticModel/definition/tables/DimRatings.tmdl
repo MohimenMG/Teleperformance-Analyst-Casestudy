@@ -1,0 +1,74 @@
+table DimRatings
+	lineageTag: 4fbe56b2-6ad7-428a-be5e-f16e499c1d8d
+
+	column RatingID
+		dataType: int64
+		formatString: 0
+		lineageTag: 249f3bb4-3b71-4851-b3a3-b54995640831
+		summarizeBy: none
+		sourceColumn: RatingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: daa3414e-08d5-4b70-84cf-7f122065ad7d
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: 23c990ef-bf4e-417e-b43b-a71b35d9ac96
+		summarizeBy: none
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c3c4b8c-c63a-4285-978e-543f995f0cf1
+		summarizeBy: none
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: b2f6cd5a-1c90-4ec5-b539-40b04440a8b0
+		summarizeBy: none
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: d4ce4d29-7a9d-4053-a4cc-667280346372
+		summarizeBy: none
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimRatings = m
+		mode: import
+		source =
+				let
+				    Source = Staging_HR,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"EnvironmentSatisfaction", "JobInvolvement", "RelationshipSatisfaction", "WorkLifeBalance", "JobSatisfaction"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "EnvironmentSatisfaction", "JobInvolvement", "RelationshipSatisfaction", "WorkLifeBalance"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "RatingID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

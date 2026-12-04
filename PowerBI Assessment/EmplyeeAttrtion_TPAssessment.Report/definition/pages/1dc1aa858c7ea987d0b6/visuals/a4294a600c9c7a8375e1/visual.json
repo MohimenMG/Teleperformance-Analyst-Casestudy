@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "a4294a600c9c7a8375e1",
+  "position": {
+    "x": 32,
+    "y": 544,
+    "z": 3000,
+    "height": 150,
+    "width": 880,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avoidable Leavers JobLevel_1"
+                }
+              },
+              "queryRef": "_Measures.Avoidable Leavers JobLevel_1",
+              "nativeQueryRef": "Avoidable Leavers JobLevel_1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Retention Exposure JobLevel_1"
+                }
+              },
+              "queryRef": "_Measures.Retention Exposure JobLevel_1",
+              "nativeQueryRef": "Retention Exposure JobLevel_1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Avoidable Leavers JobLevel_1"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

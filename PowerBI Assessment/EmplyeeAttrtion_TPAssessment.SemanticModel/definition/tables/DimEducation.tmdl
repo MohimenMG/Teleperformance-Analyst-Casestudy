@@ -1,0 +1,46 @@
+table DimEducation
+	lineageTag: 59bd904d-d606-4549-81d7-fc7f86435946
+
+	column EducationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 35aadf30-4375-4a8c-9449-096b2e929d91
+		summarizeBy: none
+		sourceColumn: EducationID
+
+		annotation SummarizationSetBy = User
+
+	column EducationField
+		dataType: string
+		lineageTag: 11b71291-9253-4f41-aa68-678f2c5e6796
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: int64
+		formatString: 0
+		lineageTag: a8abcdf8-8fdd-4759-9a35-b47d8fe4c420
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = User
+
+	partition DimEducation = m
+		mode: import
+		source =
+				let
+				    Source = Staging_HR,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"EducationField", "Education"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "EducationField", "Education"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "EducationID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
