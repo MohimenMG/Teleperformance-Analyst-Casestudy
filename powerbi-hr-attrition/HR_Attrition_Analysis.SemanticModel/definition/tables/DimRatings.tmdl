@@ -1,0 +1,130 @@
+/// Kimball junk dimension: the six 1-4 survey and performance scores, with labels.
+table DimRatings
+
+	column RatingKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RatingKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Environment Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction
+		sortByColumn: 'Environment Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Environment Satisfaction Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Job Satisfaction
+		sortByColumn: 'Job Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Satisfaction Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Relationship Satisfaction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction
+		sortByColumn: 'Relationship Satisfaction Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Relationship Satisfaction Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Work-Life Balance'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Work-Life Balance
+		sortByColumn: 'Work-Life Balance Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Work-Life Balance Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Work-Life Balance Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Involvement'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Job Involvement
+		sortByColumn: 'Job Involvement Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Involvement Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Job Involvement Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Performance Rating'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Performance Rating
+		sortByColumn: 'Performance Rating Code'
+
+		annotation SummarizationSetBy = User
+
+	column 'Performance Rating Code'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Performance Rating Code
+
+		annotation SummarizationSetBy = User
+
+	partition DimRatings = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"EnvironmentSatisfaction", "JobSatisfaction", "RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement", "PerformanceRating"})),
+				    Renamed = Table.RenameColumns(Source, {{"EnvironmentSatisfaction", "Environment Satisfaction Code"}, {"JobSatisfaction", "Job Satisfaction Code"}, {"RelationshipSatisfaction", "Relationship Satisfaction Code"}, {"WorkLifeBalance", "Work-Life Balance Code"}, {"JobInvolvement", "Job Involvement Code"}, {"PerformanceRating", "Performance Rating Code"}}),
+				    L0 = Table.AddColumn(Renamed, "Environment Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Environment Satisfaction Code"] - 1}, type text),
+				    L1 = Table.AddColumn(L0, "Job Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Job Satisfaction Code"] - 1}, type text),
+				    L2 = Table.AddColumn(L1, "Relationship Satisfaction", each {"Low", "Medium", "High", "Very High"}{[#"Relationship Satisfaction Code"] - 1}, type text),
+				    L3 = Table.AddColumn(L2, "Work-Life Balance", each {"Bad", "Good", "Better", "Best"}{[#"Work-Life Balance Code"] - 1}, type text),
+				    L4 = Table.AddColumn(L3, "Job Involvement", each {"Low", "Medium", "High", "Very High"}{[#"Job Involvement Code"] - 1}, type text),
+				    L5 = Table.AddColumn(L4, "Performance Rating", each {"Low", "Good", "Excellent", "Outstanding"}{[#"Performance Rating Code"] - 1}, type text),
+				    Keyed = Table.AddIndexColumn(L5, "RatingKey", 1, 1, Int64.Type)
+				in
+				    Keyed
+
+	annotation PBI_ResultType = Table

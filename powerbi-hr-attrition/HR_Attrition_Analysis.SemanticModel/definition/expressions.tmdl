@@ -1,0 +1,27 @@
+expression SourceFile = "C:\Users\Fantastic\Desktop\Teleperformance BI Analyst Assessment\powerbi-hr-attrition\HR_Attrition_Data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+/// Typed, cleaned copy of the HR sheet. Not loaded - every table below references it.
+expression Staging_HR =
+		let
+		    Source = Excel.Workbook(File.Contents(SourceFile), null, true),
+		    Sheet = Source{[Item = "HR_Data", Kind = "Sheet"]}[Data],
+		    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
+		    Typed = Table.TransformColumnTypes(Promoted, {
+		        {"Age", Int64.Type}, {"Attrition", type text}, {"BusinessTravel", type text}, {"DailyRate", Int64.Type},
+		        {"Department", type text}, {"DistanceFromHome", Int64.Type}, {"Education", Int64.Type}, {"EducationField", type text},
+		        {"EmployeeNumber", Int64.Type}, {"EnvironmentSatisfaction", Int64.Type}, {"Gender", type text}, {"HourlyRate", Int64.Type},
+		        {"JobInvolvement", Int64.Type}, {"JobLevel", Int64.Type}, {"JobRole", type text}, {"JobSatisfaction", Int64.Type},
+		        {"MaritalStatus", type text}, {"MonthlyIncome", Int64.Type}, {"MonthlyRate", Int64.Type}, {"NumCompaniesWorked", Int64.Type},
+		        {"OverTime", type text}, {"PercentSalaryHike", Int64.Type}, {"PerformanceRating", Int64.Type},
+		        {"RelationshipSatisfaction", Int64.Type}, {"StockOptionLevel", Int64.Type}, {"TotalWorkingYears", Int64.Type},
+		        {"TrainingTimesLastYear", Int64.Type}, {"WorkLifeBalance", Int64.Type}, {"YearsAtCompany", Int64.Type},
+		        {"YearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type}, {"YearsWithCurrManager", Int64.Type}
+		    }),
+		    // Constant columns carry no information (EmployeeCount = 1, Over18 = Y, StandardHours = 80)
+		    DroppedConstants = Table.RemoveColumns(Typed, {"EmployeeCount", "Over18", "StandardHours"}, MissingField.Ignore),
+		    CleanTravel = Table.TransformColumns(DroppedConstants, {{"BusinessTravel", each Text.Replace(Text.Replace(_, "Travel_", "Travel "), "Non-Travel", "Non-Travel"), type text}}),
+		    Flag = Table.AddColumn(CleanTravel, "AttritionFlag", each if [Attrition] = "Yes" then 1 else 0, Int64.Type)
+		in
+		    Flag
+	annotation PBI_ResultType = Table

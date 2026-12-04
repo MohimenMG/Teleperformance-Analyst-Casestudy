@@ -1,0 +1,29 @@
+/// Job level 1-5 with readable labels.
+table DimJobLevel
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = User
+
+	column 'Job Level'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Job Level
+		sortByColumn: JobLevel
+
+		annotation SummarizationSetBy = User
+
+	partition DimJobLevel = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [JobLevel = Int64.Type, #"Job Level" = text], {{1, "1 - Entry"}, {2, "2 - Junior"}, {3, "3 - Mid"}, {4, "4 - Senior"}, {5, "5 - Executive"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

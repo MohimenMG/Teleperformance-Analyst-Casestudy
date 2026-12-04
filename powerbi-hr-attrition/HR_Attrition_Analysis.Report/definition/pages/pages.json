@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1overview00000000001",
+    "p2explorer00000000002",
+    "p3focus0000000000003",
+    "p4outliers0000000004",
+    "p5recommend000000005"
+  ],
+  "activePageName": "p1overview00000000001"
+}

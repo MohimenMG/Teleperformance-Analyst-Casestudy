@@ -1,0 +1,57 @@
+/// Field parameter: lets the Driver Explorer page switch its axis between attrition drivers.
+table 'Attrition Driver'
+
+	column 'Attrition Driver'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Attrition Driver Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Attrition Driver Fields'
+
+	column 'Attrition Driver Fields'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Attrition Driver Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Attrition Driver Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition 'Attrition Driver' = calculated
+		mode: import
+		source =
+				{
+				    ( "Overtime", NAMEOF ( 'DimEmployeeProfile'[OverTime] ), 0 ),
+				    ( "Stock Option", NAMEOF ( 'DimStockOption'[Stock Option] ), 1 ),
+				    ( "Job Level", NAMEOF ( 'DimJobLevel'[Job Level] ), 2 ),
+				    ( "Job Role", NAMEOF ( 'DimJobRole'[JobRole] ), 3 ),
+				    ( "Department", NAMEOF ( 'DimDepartment'[Department] ), 4 ),
+				    ( "Marital Status", NAMEOF ( 'DimEmployeeProfile'[MaritalStatus] ), 5 ),
+				    ( "Business Travel", NAMEOF ( 'DimEmployeeProfile'[Business Travel] ), 6 ),
+				    ( "Age Group", NAMEOF ( 'FactEmployee'[Age Group] ), 7 ),
+				    ( "Income Band", NAMEOF ( 'FactEmployee'[Income Band] ), 8 ),
+				    ( "Tenure Band", NAMEOF ( 'FactEmployee'[Tenure Band] ), 9 ),
+				    ( "Experience Level", NAMEOF ( 'FactEmployee'[Experience Level] ), 10 ),
+				    ( "Promotion Gap", NAMEOF ( 'FactEmployee'[Promotion Gap] ), 11 ),
+				    ( "Distance Band", NAMEOF ( 'FactEmployee'[Distance Band] ), 12 ),
+				    ( "Job Satisfaction", NAMEOF ( 'DimRatings'[Job Satisfaction] ), 13 ),
+				    ( "Environment Satisfaction", NAMEOF ( 'DimRatings'[Environment Satisfaction] ), 14 ),
+				    ( "Work-Life Balance", NAMEOF ( 'DimRatings'[Work-Life Balance] ), 15 ),
+				    ( "Job Involvement", NAMEOF ( 'DimRatings'[Job Involvement] ), 16 ),
+				    ( "Education Level", NAMEOF ( 'DimEducation'[Education Level] ), 17 ),
+				    ( "Gender", NAMEOF ( 'DimEmployeeProfile'[Gender] ), 18 )
+				}
+
+	annotation PBI_Id = 3f2a9c7e5d1b4e8a9c0d7e6f5a4b3c2d

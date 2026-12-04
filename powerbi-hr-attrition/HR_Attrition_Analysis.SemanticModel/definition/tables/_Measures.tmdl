@@ -1,0 +1,158 @@
+/// Home table for all measures.
+table _Measures
+
+	/// Number of employees in the current filter context.
+	measure 'Headcount' = COUNTROWS ( FactEmployee )
+		formatString: #,0
+		displayFolder: 1 Core
+
+	/// Employees who left (Attrition = Yes).
+	measure 'Leavers' = SUM ( FactEmployee[AttritionFlag] )
+		formatString: #,0
+		displayFolder: 1 Core
+
+	measure 'Stayers' = [Headcount] - [Leavers]
+		formatString: #,0
+		displayFolder: 1 Core
+
+	/// Leavers / Headcount.
+	measure 'Attrition Rate' = DIVIDE ( [Leavers], [Headcount] )
+		formatString: 0.0%
+		displayFolder: 1 Core
+
+	/// Company-wide attrition rate. Ignores every filter so it is a fixed benchmark (16.1%).
+	measure 'Company Attrition Rate' = CALCULATE ( [Attrition Rate], REMOVEFILTERS () )
+		formatString: 0.0%
+		displayFolder: 2 Baseline
+
+	/// Percentage-point gap between this group and the company rate.
+	measure 'Rate vs Company (pp)' = [Attrition Rate] - [Company Attrition Rate]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Baseline
+
+	/// 1.00 = company average; 2.00 = twice as likely to leave.
+	measure 'Attrition Risk Index' = DIVIDE ( [Attrition Rate], [Company Attrition Rate] )
+		formatString: 0.00x
+		displayFolder: 2 Baseline
+
+	measure 'Avg Monthly Income' = AVERAGE ( FactEmployee[MonthlyIncome] )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Monthly Income (Leavers)' = CALCULATE ( [Avg Monthly Income], FactEmployee[AttritionFlag] = 1 )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Monthly Income (Stayers)' = CALCULATE ( [Avg Monthly Income], FactEmployee[AttritionFlag] = 0 )
+		formatString: $#,0
+		displayFolder: 3 Pay & Tenure
+
+	/// Negative = leavers earn less.
+	measure 'Income Gap (Leavers vs Stayers)' = [Avg Monthly Income (Leavers)] - [Avg Monthly Income (Stayers)]
+		formatString: $#,0;-$#,0;$#,0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company' = AVERAGE ( FactEmployee[YearsAtCompany] )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company (Leavers)' = CALCULATE ( [Avg Years at Company], FactEmployee[AttritionFlag] = 1 )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	measure 'Avg Years at Company (Stayers)' = CALCULATE ( [Avg Years at Company], FactEmployee[AttritionFlag] = 0 )
+		formatString: 0.0
+		displayFolder: 3 Pay & Tenure
+
+	/// Leavers this group would have if it left at the company rate.
+	measure 'Expected Leavers' = [Headcount] * [Company Attrition Rate]
+		formatString: #,0.0
+		displayFolder: 4 Impact
+
+	/// Leavers above the company-rate expectation. Negative = group retains better than average.
+	measure 'Avoidable Leavers' = [Leavers] - [Expected Leavers]
+		formatString: #,0;-#,0;0
+		displayFolder: 4 Impact
+
+	/// Replacement cost as a multiple of annual salary. Default 1.3x (industry range 0.5x-2.0x).
+	measure 'Replacement Cost Multiplier Value' = SELECTEDVALUE ( 'Replacement Cost Multiplier'[Replacement Cost Multiplier], 1.3 )
+		formatString: 0.0x
+		displayFolder: 4 Impact
+
+	/// Annual replacement cost of avoidable leavers = avoidable leavers x avg leaver annual pay x multiplier.
+	measure 'Retention Exposure' =
+			VAR Avoidable = [Avoidable Leavers]
+			VAR AnnualPay = [Avg Monthly Income (Leavers)] * 12
+			RETURN
+			    IF ( Avoidable > 0, Avoidable * AnnualPay * [Replacement Cost Multiplier Value] )
+		formatString: $#,0
+		displayFolder: 4 Impact
+
+	measure 'Overtime Attrition Rate' = CALCULATE ( [Attrition Rate], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	measure 'Non-Overtime Attrition Rate' = CALCULATE ( [Attrition Rate], DimEmployeeProfile[OverTime] = "No" )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	/// How many times more likely overtime employees are to leave.
+	measure 'Overtime Multiplier' = DIVIDE ( [Overtime Attrition Rate], [Non-Overtime Attrition Rate] )
+		formatString: 0.0x
+		displayFolder: 5 Headline KPIs
+
+	measure 'Overtime Avoidable Leavers' = CALCULATE ( [Avoidable Leavers], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'Overtime Retention Exposure' = CALCULATE ( [Retention Exposure], DimEmployeeProfile[OverTime] = "Yes" )
+		formatString: $#,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Attrition Rate' = CALCULATE ( [Attrition Rate], DimStockOption[StockOptionLevel] = 0 )
+		formatString: 0.0%
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Avoidable Leavers' = CALCULATE ( [Avoidable Leavers], DimStockOption[StockOptionLevel] = 0 )
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	measure 'No Stock Option Retention Exposure' = CALCULATE ( [Retention Exposure], DimStockOption[StockOptionLevel] = 0 )
+		formatString: $#,0
+		displayFolder: 5 Headline KPIs
+
+	/// Bar colour for rate charts: red = 25%+ above company rate, amber = above, green = at or below.
+	measure 'Attrition Rate Colour' =
+			VAR Rate = [Attrition Rate]
+			VAR Company = [Company Attrition Rate]
+			RETURN
+			    SWITCH ( TRUE (), Rate >= Company * 1.25, "#D64550", Rate > Company, "#E8A33D", "#2E9E6A" )
+		displayFolder: 6 Formatting
+
+	/// Union of the two driver groups (they overlap, so exposures must not be added).
+	measure 'Employees with Overtime or No Stock Options' =
+			CALCULATE (
+			    [Headcount],
+			    FILTER (
+			        SUMMARIZE ( FactEmployee, DimEmployeeProfile[OverTime], DimStockOption[StockOptionLevel] ),
+			        DimEmployeeProfile[OverTime] = "Yes" || DimStockOption[StockOptionLevel] = 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: 5 Headline KPIs
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,29 @@
+/// Stock option level 0-3 with readable labels.
+table DimStockOption
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = User
+
+	column 'Stock Option'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stock Option
+		sortByColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = User
+
+	partition DimStockOption = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [StockOptionLevel = Int64.Type, #"Stock Option" = text], {{0, "0 - None"}, {1, "1 - Low"}, {2, "2 - Medium"}, {3, "3 - High"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

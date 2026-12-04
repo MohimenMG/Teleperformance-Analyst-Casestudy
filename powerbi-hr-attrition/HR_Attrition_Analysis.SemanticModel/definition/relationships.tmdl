@@ -1,0 +1,31 @@
+relationship Fact_Department_DimDepartment
+	fromColumn: FactEmployee.Department
+	toColumn: DimDepartment.Department
+
+relationship Fact_JobRole_DimJobRole
+	fromColumn: FactEmployee.JobRole
+	toColumn: DimJobRole.JobRole
+
+relationship Fact_JobLevel_DimJobLevel
+	fromColumn: FactEmployee.JobLevel
+	toColumn: DimJobLevel.JobLevel
+
+relationship Fact_StockOptionLevel_DimStockOption
+	fromColumn: FactEmployee.StockOptionLevel
+	toColumn: DimStockOption.StockOptionLevel
+
+relationship Fact_Education_DimEducation
+	fromColumn: FactEmployee.Education
+	toColumn: DimEducation.Education
+
+relationship Fact_EducationField_DimEducationField
+	fromColumn: FactEmployee.EducationField
+	toColumn: DimEducationField.EducationField
+
+relationship Fact_ProfileKey_DimEmployeeProfile
+	fromColumn: FactEmployee.ProfileKey
+	toColumn: DimEmployeeProfile.ProfileKey
+
+relationship Fact_RatingKey_DimRatings
+	fromColumn: FactEmployee.RatingKey
+	toColumn: DimRatings.RatingKey

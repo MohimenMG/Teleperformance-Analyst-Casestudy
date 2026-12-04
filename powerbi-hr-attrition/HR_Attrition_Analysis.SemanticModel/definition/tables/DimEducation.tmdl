@@ -1,0 +1,29 @@
+/// Education level 1-5 with readable labels.
+table DimEducation
+
+	column Education
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = User
+
+	column 'Education Level'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Education Level
+		sortByColumn: Education
+
+		annotation SummarizationSetBy = User
+
+	partition DimEducation = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Education = Int64.Type, #"Education Level" = text], {{1, "Below College"}, {2, "College"}, {3, "Bachelor"}, {4, "Master"}, {5, "Doctor"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

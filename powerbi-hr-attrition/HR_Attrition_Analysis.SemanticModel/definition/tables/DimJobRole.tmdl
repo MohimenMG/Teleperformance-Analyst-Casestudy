@@ -1,0 +1,19 @@
+/// Job role only - one row per role (9 rows).
+table DimJobRole
+
+	column JobRole
+		dataType: string
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = User
+
+	partition DimJobRole = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"JobRole"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

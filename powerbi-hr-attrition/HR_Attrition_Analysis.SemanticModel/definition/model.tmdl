@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FactEmployee
+ref table DimDepartment
+ref table DimJobRole
+ref table DimEducationField
+ref table DimJobLevel
+ref table DimStockOption
+ref table DimEducation
+ref table DimEmployeeProfile
+ref table DimRatings
+ref table _Measures
+ref table 'Replacement Cost Multiplier'
+ref table 'Attrition Driver'

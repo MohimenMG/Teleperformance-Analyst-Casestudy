@@ -1,0 +1,19 @@
+/// Department (natural key).
+table DimDepartment
+
+	column Department
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = User
+
+	partition DimDepartment = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Staging_HR, {"Department"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
