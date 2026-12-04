@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "What to do next, in priority order",
+                    "value": "Three actions in priority order, each tied to the numbers on the previous pages.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#C9D3E3"
+                      "fontSize": "15pt",
+                      "color": "#E6ECF5"
                     }
                   }
                 ]

@@ -21,7 +21,7 @@
                   {
                     "value": "2  Extend stock options to entry levels",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "28pt",
                       "color": "#1B2A41",
                       "fontWeight": "bold"
                     }
@@ -44,7 +44,7 @@
                   {
                     "value": "\u2022 Employees with no stock options leave at 24.4% (~52 avoidable leavers, ~$3.8M a year). Most are Job Level 1.",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }
@@ -66,7 +66,7 @@
                   {
                     "value": "\u2022 Action: pilot a small retention grant for Level 1-2 staff in high-attrition roles and measure 12-month retention.",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }

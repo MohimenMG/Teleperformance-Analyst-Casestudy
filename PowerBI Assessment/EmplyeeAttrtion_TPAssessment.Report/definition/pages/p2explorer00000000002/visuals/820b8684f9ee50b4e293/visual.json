@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pick a driver on the left \u00b7 columns show attrition rate vs the company line \u00b7 table quantifies the cost",
+                    "value": "Overtime is the strongest single driver (30.5% vs 10.4%). Pick any of 19 drivers on the left to compare it with the 16.1% company rate and see its cost.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#C9D3E3"
+                      "fontSize": "15pt",
+                      "color": "#E6ECF5"
                     }
                   }
                 ]

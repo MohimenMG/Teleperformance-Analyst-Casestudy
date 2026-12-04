@@ -267,6 +267,9 @@ MEASURES = [
     ("No Stock Option Attrition Rate", "5 Headline KPIs", "0.0%", "CALCULATE ( [Attrition Rate], DimStockOption[StockOptionLevel] = 0 )", ""),
     ("No Stock Option Avoidable Leavers", "5 Headline KPIs", "#,0", "CALCULATE ( [Avoidable Leavers], DimStockOption[StockOptionLevel] = 0 )", ""),
     ("No Stock Option Retention Exposure", "5 Headline KPIs", "$#,0", "CALCULATE ( [Retention Exposure], DimStockOption[StockOptionLevel] = 0 )", ""),
+    ("Attrition Rate Colour", "6 Formatting", "",
+     'VAR Rate = [Attrition Rate]\nVAR Company = [Company Attrition Rate]\nRETURN\n    SWITCH ( TRUE (), Rate >= Company * 1.25, "#D64550", Rate > Company, "#E8A33D", "#2E9E6A" )',
+     "Bar colour for rate charts: red = 25%+ above company rate, amber = above, green = at or below."),
     ("Employees with Overtime or No Stock Options", "5 Headline KPIs", "#,0",
      'CALCULATE (\n    [Headcount],\n    FILTER (\n        SUMMARIZE ( FactEmployee, DimEmployeeProfile[OverTime], DimStockOption[StockOptionLevel] ),\n        DimEmployeeProfile[OverTime] = "Yes" || DimStockOption[StockOptionLevel] = 0\n    )\n)',
      "Union of the two driver groups (they overlap, so exposures must not be added)."),
@@ -283,7 +286,8 @@ def measures_table():
             out.append(indent(expr, 3))
         else:
             out.append(f"{T}measure '{name}' = {expr}")
-        out.append(f"{T * 2}formatString: {fmt}")
+        if fmt:
+            out.append(f"{T * 2}formatString: {fmt}")
         out.append(f"{T * 2}displayFolder: {folder}")
         out.append("")
     out += [f"{T}column Placeholder", f"{T * 2}dataType: string", f"{T * 2}isHidden", f"{T * 2}summarizeBy: none",

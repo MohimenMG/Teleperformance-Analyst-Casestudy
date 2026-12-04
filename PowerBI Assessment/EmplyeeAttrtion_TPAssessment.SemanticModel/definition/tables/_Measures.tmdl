@@ -121,6 +121,14 @@ table _Measures
 		formatString: $#,0
 		displayFolder: 5 Headline KPIs
 
+	/// Bar colour for rate charts: red = 25%+ above company rate, amber = above, green = at or below.
+	measure 'Attrition Rate Colour' =
+			VAR Rate = [Attrition Rate]
+			VAR Company = [Company Attrition Rate]
+			RETURN
+			    SWITCH ( TRUE (), Rate >= Company * 1.25, "#D64550", Rate > Company, "#E8A33D", "#2E9E6A" )
+		displayFolder: 6 Formatting
+
 	/// Union of the two driver groups (they overlap, so exposures must not be added).
 	measure 'Employees with Overtime or No Stock Options' =
 			CALCULATE (

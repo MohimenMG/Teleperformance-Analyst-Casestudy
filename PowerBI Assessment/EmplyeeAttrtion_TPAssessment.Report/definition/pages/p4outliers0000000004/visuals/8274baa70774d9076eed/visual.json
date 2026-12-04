@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each dot is an employee \u00b7 red clusters at low income and short tenure are the flight-risk profile",
+                    "value": "Leavers (red) cluster at low income and short tenure: under-$5K earners leave at 21.8%, staff in their first two years at 29.8%.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#C9D3E3"
+                      "fontSize": "15pt",
+                      "color": "#E6ECF5"
                     }
                   }
                 ]
