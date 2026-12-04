@@ -1,6 +1,6 @@
-"""Pandas solution for the Teleperformance Excel test (Ex.1-11), checked against the submitted workbook's cached values."""
+"""Pandas solution for the contact-centre Excel workbook (Ex.1-11), checked against the submitted workbook's cached values."""
 import pandas as pd, openpyxl, sys
-P = "Excel Assessment/1_Reporting Specialist Excel test for BI Developers Complete.xlsx"
+P = "excel-contact-centre-reporting/Contact_Centre_Reporting.xlsx"
 raw = pd.read_excel(P, sheet_name="Data", dtype={"Date & Time UTC +0": str})
 staff = pd.read_excel(P, sheet_name="Staff", usecols="A:B")
 d = raw.dropna(subset=["Date & Time UTC +0"]).copy()

@@ -3,7 +3,7 @@
   "artifacts": [
     {
       "report": {
-        "path": "EmplyeeAttrtion_TPAssessment.Report"
+        "path": "HR_Attrition_Analysis.Report"
       }
     }
   ],
