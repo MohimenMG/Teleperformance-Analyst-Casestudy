@@ -106,7 +106,7 @@ class Page:
     def header(self, title, subtitle):
         self.text(0, 0, W, 96, [
             {"textRuns": [{"value": title, "textStyle": {"fontSize": "26pt", "fontWeight": "bold", "color": "#FFFFFF"}}]},
-            {"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "13pt", "color": "#C9D3E3"}}]},
+            {"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "15pt", "color": "#E6ECF5"}}]},
         ], bg=NAVY)
 
     def slicer(self, x, y, w, h, field, label, sync=True, mode="Dropdown", single=False, vtitle=None, default=None):
@@ -171,6 +171,9 @@ class Page:
                 "legend": [{"properties": {"show": lit(bool(series) or len(values) > 1), "position": lit("Top")}}]}
         if not series and len(values) == 1:
             objs["dataPoint"] = [{"properties": {"fill": color(color_)}}]
+        if not series and values == RATE:   # severity colour driven by a measure
+            objs["dataPoint"] = [{"properties": {"fill": {"solid": {"color": {"expr": measure("Attrition Rate Colour")}}}},
+                                  "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
         if series and series["Column"]["Property"] in ("OverTime", "Attrition"):
             objs["dataPoint"] = yes_no_colors(series)
         if baseline:
@@ -232,7 +235,7 @@ COL2 = (W - 2 * M - GAP) / 2
 
 def overview():
     p = Page("p1overview00000000001", "Executive Overview")
-    p.header("HR Attrition – Executive Overview", "1,470 employees · where attrition happens and what it costs · all visuals respond to the slicers")
+    p.header("HR Attrition – Executive Overview", "16.1% of employees left (237 of 1,470). Sales Reps leave fastest (39.8%); Lab Technicians lose the most people (62).  Bars: red = 25%+ above company rate · amber = above · green = below")
     p.slicer_bar()
     p.cards(M, TOP, W - 2 * M, 130, [("Headcount", "Headcount"), ("Leavers", "Leavers"), ("Attrition Rate", "Attrition rate"),
                                        ("Avg Monthly Income", "Avg monthly income"), ("Overtime Retention Exposure", "Overtime exposure / yr"),
@@ -255,7 +258,7 @@ def overview():
 
 def explorer():
     p = Page("p2explorer00000000002", "Driver Explorer")
-    p.header("Driver Explorer", "Pick a driver on the left · columns show attrition rate vs the company line · table quantifies the cost")
+    p.header("Driver Explorer", "Overtime is the strongest single driver (30.5% vs 10.4%). Pick any of 19 drivers on the left to compare it with the 16.1% company rate and see its cost.")
     p.slicer_bar()
     lw = 300
     p.slicer(M, TOP, lw, 600, col("Attrition Driver", "Attrition Driver"), "Attrition driver", sync=False, mode="Basic",
@@ -264,11 +267,11 @@ def explorer():
              "Replacement cost (x salary)", sync=True, mode="Dropdown", single=True, vtitle="Replacement cost multiplier (default 1.3x)")
     x = M + lw + GAP
     w = W - x - M
-    p.chart(x, TOP, w, 420, "clusteredColumnChart", col("Attrition Driver", "Attrition Driver"), RATE,
+    p.chart(x, TOP, w, 520, "clusteredColumnChart", col("Attrition Driver", "Attrition Driver"), RATE,
             "Attrition rate by selected driver", "Bars above the dashed line are groups that leave faster than the company",
             sort_by=measure("Attrition Rate"), baseline=True)
     drv = col("Attrition Driver", "Attrition Driver")
-    p.table(x, TOP + 420 + GAP, w, H - TOP - 420 - GAP - M,
+    p.table(x, TOP + 520 + GAP, w, H - TOP - 520 - GAP - M,
             [(drv, "Group"), (measure("Headcount"), "Headcount"), (measure("Leavers"), "Leavers"),
              (measure("Attrition Rate"), "Attrition rate"), (measure("Attrition Risk Index"), "Risk index"),
              (measure("Avoidable Leavers"), "Avoidable leavers"), (measure("Income Gap (Leavers vs Stayers)"), "Pay gap (leavers vs stayers)"),
@@ -280,7 +283,7 @@ def explorer():
 
 def focus():
     p = Page("p3focus0000000000003", "Overtime & Stock Options")
-    p.header("Focus Drivers: Overtime & Stock Options", "The two largest controllable drivers · groups overlap, so exposures must not be added together")
+    p.header("Focus Drivers: Overtime & Stock Options", "Overtime staff leave 2.9x as often; with no stock options as well, attrition reaches 45%. The groups overlap, so do not add the two exposures.")
     p.slicer_bar()
     p.cards(M, TOP, COL2, 130, [("Overtime Attrition Rate", "Overtime rate"), ("Non-Overtime Attrition Rate", "No-overtime rate"),
                                  ("Overtime Multiplier", "Risk multiplier"), ("Overtime Avoidable Leavers", "Avoidable leavers"),
@@ -288,7 +291,7 @@ def focus():
     p.cards(M + COL2 + GAP, TOP, COL2, 130, [("No Stock Option Attrition Rate", "No-stock-option rate"), ("Company Attrition Rate", "Company rate"),
                                               ("No Stock Option Avoidable Leavers", "Avoidable leavers"),
                                               ("No Stock Option Retention Exposure", "Exposure / yr")], accent=ACCENT)
-    y1, h1 = TOP + 130 + GAP, 410
+    y1, h1 = TOP + 130 + GAP, 340
     p.chart(M, y1, COL2, h1, "clusteredColumnChart", col("DimStockOption", "Stock Option"), RATE,
             "Attrition rate by stock option level, split by overtime", "Overtime + no stock options is the riskiest combination",
             series=col("DimEmployeeProfile", "OverTime"), baseline=True)
@@ -308,7 +311,7 @@ def focus():
 
 def outliers():
     p = Page("p4outliers0000000004", "Outliers & Trends")
-    p.header("Outliers & Trends", "Each dot is an employee · red clusters at low income and short tenure are the flight-risk profile")
+    p.header("Outliers & Trends", "Leavers (red) cluster at low income and short tenure: under-$5K earners leave at 21.8%, staff in their first two years at 29.8%.")
     p.slicer_bar()
     sw = W * 0.55
     vis = {"visualType": "scatterChart",
@@ -337,7 +340,7 @@ def outliers():
 
 def recommendations():
     p = Page("p5recommend000000005", "Recommendations")
-    p.header("Recommendations", "What to do next, in priority order")
+    p.header("Recommendations", "Three actions in priority order, each tied to the numbers on the previous pages.")
 
     def para(text, size="15pt", bold=False, color_="#1F2937"):
         style = {"fontSize": size, "color": color_}
@@ -369,7 +372,7 @@ def recommendations():
     for i, (head, lines) in enumerate(blocks):
         x = M + (i % 2) * (bw + GAP)
         yy = y + (i // 2) * (bh + GAP)
-        paras = [para(head, "24pt", True, NAVY), para("")] + sum([[para("• " + ln, "19pt"), para("")] for ln in lines], [])
+        paras = [para(head, "28pt", True, NAVY), para("")] + sum([[para("• " + ln, "22pt"), para("")] for ln in lines], [])
         p.text(x, yy, bw, bh, paras, bg="#FFFFFF")
     return p
 

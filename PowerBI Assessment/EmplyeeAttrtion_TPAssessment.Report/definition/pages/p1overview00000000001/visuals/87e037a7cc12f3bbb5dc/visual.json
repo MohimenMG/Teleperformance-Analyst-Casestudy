@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "1,470 employees \u00b7 where attrition happens and what it costs \u00b7 all visuals respond to the slicers",
+                    "value": "16.1% of employees left (237 of 1,470). Sales Reps leave fastest (39.8%); Lab Technicians lose the most people (62).  Bars: red = 25%+ above company rate \u00b7 amber = above \u00b7 green = below",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#C9D3E3"
+                      "fontSize": "15pt",
+                      "color": "#E6ECF5"
                     }
                   }
                 ]

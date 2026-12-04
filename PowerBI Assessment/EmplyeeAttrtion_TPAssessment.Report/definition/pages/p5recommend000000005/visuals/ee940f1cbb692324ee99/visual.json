@@ -21,7 +21,7 @@
                   {
                     "value": "How to read the numbers",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "28pt",
                       "color": "#1B2A41",
                       "fontWeight": "bold"
                     }
@@ -44,7 +44,7 @@
                   {
                     "value": "\u2022 Exposure = (leavers \u2212 leavers expected at the company rate) \u00d7 average leaver annual pay \u00d7 replacement multiplier (adjustable on the Driver Explorer page).",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }
@@ -66,7 +66,7 @@
                   {
                     "value": "\u2022 The overtime and stock option groups overlap, so their exposures are alternatives to prioritise, not amounts to add.",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }

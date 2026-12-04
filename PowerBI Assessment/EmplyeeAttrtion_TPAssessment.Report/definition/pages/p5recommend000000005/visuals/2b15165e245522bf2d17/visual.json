@@ -21,7 +21,7 @@
                   {
                     "value": "1  Cap and rebalance overtime",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "28pt",
                       "color": "#1B2A41",
                       "fontWeight": "bold"
                     }
@@ -44,7 +44,7 @@
                   {
                     "value": "\u2022 Overtime staff leave at 30.5% vs 10.4% without overtime (2.9x). That is ~60 avoidable leavers and ~$4.4M a year at 1.3x salary.",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }
@@ -66,7 +66,7 @@
                   {
                     "value": "\u2022 Action: overtime caps per team, rotation for Lab Technicians and Sales Executives, and a monthly overtime-hours watch-list.",
                     "textStyle": {
-                      "fontSize": "19pt",
+                      "fontSize": "22pt",
                       "color": "#1F2937"
                     }
                   }
